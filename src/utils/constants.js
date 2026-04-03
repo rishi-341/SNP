@@ -29,7 +29,7 @@ export const PRIORITY_LABELS = ['P4', 'P3', 'P2', 'P1'];
 
 export const CATEGORY = ['CSAM', 'CHILD_ABUSE', 'TRAFFICKING', 'GROOMING', 'OTHER'];
 
-export const NETWORK = ['SEPOLIA', 'ARB', 'BSC', 'SOL'];
+export const NETWORK = ['SEPOLIA', 'GANACHE', 'HYPEREVM', 'ARB', 'BSC'];
 
 export const ALLOWED_MIME_TYPES = [
   'image/jpeg',

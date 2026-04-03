@@ -50,6 +50,14 @@ export default {
       rpcUrl: process.env.SEPOLIA_RPC_URL,
       contractAddress: process.env.CONTRACT_ADDRESS_SEPOLIA
     },
+    ganache: {
+      rpcUrl: process.env.GANACHE_RPC_URL,
+      contractAddress: process.env.CONTRACT_ADDRESS_GANACHE
+    },
+    hyperevm: {
+      rpcUrl: process.env.HYPEREVM_RPC_URL,
+      contractAddress: process.env.CONTRACT_ADDRESS_HYPEREVM
+    },
     arb: {
       rpcUrl: process.env.ARB_RPC_URL,
       contractAddress: process.env.CONTRACT_ADDRESS_ARB

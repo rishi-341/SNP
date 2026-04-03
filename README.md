@@ -51,6 +51,14 @@ See `.env.example` for all required variables. Critical ones:
 - `CONTRACT_ADDRESS_SEPOLIA`: Deployed smart contract address
 - `SEPOLIA_RPC_URL`: Ethereum RPC endpoint
 
+### Supported Networks
+
+1. **Sepolia** (Primary) - Ethereum testnet
+2. **Ganache** - Local development blockchain (http://127.0.0.1:7545, chainId: 5777)
+3. **HyperEVM** - HyperEVM testnet
+4. **Arbitrum One** - Arbitrum L2 mainnet (real ARB)
+5. **BSC Mainnet** - Binance Smart Chain mainnet (real BNB)
+
 ## API Endpoints
 
 ### Public Routes (Anonymous)

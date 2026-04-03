@@ -21,6 +21,20 @@ const networks = {
   }
 };
 
+if (env.blockchain.ganache.rpcUrl && env.blockchain.ganache.contractAddress) {
+  networks.GANACHE = {
+    provider: new ethers.JsonRpcProvider(env.blockchain.ganache.rpcUrl),
+    contractAddress: env.blockchain.ganache.contractAddress
+  };
+}
+
+if (env.blockchain.hyperevm.rpcUrl && env.blockchain.hyperevm.contractAddress) {
+  networks.HYPEREVM = {
+    provider: new ethers.JsonRpcProvider(env.blockchain.hyperevm.rpcUrl),
+    contractAddress: env.blockchain.hyperevm.contractAddress
+  };
+}
+
 if (env.blockchain.arb.rpcUrl && env.blockchain.arb.contractAddress) {
   networks.ARB = {
     provider: new ethers.JsonRpcProvider(env.blockchain.arb.rpcUrl),
