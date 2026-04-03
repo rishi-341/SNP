@@ -69,12 +69,19 @@ POST /api/reports
 Content-Type: multipart/form-data
 
 Fields:
-- reportedUrl: string (required)
-- category: enum (CSAM|CHILD_ABUSE|TRAFFICKING|GROOMING|OTHER)
-- description: string (optional, max 1000 chars)
+- category: enum (CSAM|CHILD_ABUSE|TRAFFICKING|GROOMING|OTHER) - required
+- victimName: string (optional, max 255 chars)
+- victimContact: string (optional, max 255 chars)
+- incidentDate: date (required, format: YYYY-MM-DD)
+- incidentTime: time (required, format: HH:MM or HH:MM:SS)
+- platform: string (required, max 255 chars)
+- suspectName: string (required, max 255 chars)
+- suspectContact: string (required, max 255 chars)
+- country: string (required, max 100 chars)
+- matter: text (required, max 5000 chars)
 - evidence: file (optional, max 50MB)
 
-Response: { reportId, txHash, contractReportId, status }
+Response: { reportId, txHash, contractReportId, status, evidenceCID }
 ```
 
 #### Check Report Status

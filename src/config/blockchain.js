@@ -2,13 +2,13 @@ import { ethers } from 'ethers';
 import env from './env.js';
 
 const CONTRACT_ABI = [
-  'function submitReport(string url, string category, string evidenceCID, uint8 riskLevel, uint8 priority) returns (uint256)',
+  'function submitReport(string category, string victimName, string victimContact, string incidentDate, string incidentTime, string platform, string suspectName, string suspectContact, string country, string matter, string evidenceCID, uint8 riskLevel, uint8 priority) returns (uint256)',
   'function updateStatus(uint256 reportId, uint8 newStatus, string note)',
   'function updateRiskLevel(uint256 reportId, uint8 newRiskLevel)',
   'function updatePriority(uint256 reportId, uint8 newPriority)',
-  'function getReport(uint256 reportId) view returns (tuple(uint256 id, string url, string category, string evidenceCID, uint8 status, uint8 riskLevel, uint8 priority, uint256 timestamp))',
+  'function getReport(uint256 reportId) view returns (tuple(uint256 id, string category, string victimName, string victimContact, string incidentDate, string incidentTime, string platform, string suspectName, string suspectContact, string country, string matter, string evidenceCID, uint8 status, uint8 riskLevel, uint8 priority, uint256 timestamp))',
   'function getReportCount() view returns (uint256)',
-  'event ReportSubmitted(uint256 indexed reportId, string url, uint8 riskLevel, uint256 timestamp)',
+  'event ReportSubmitted(uint256 indexed reportId, string category, string platform, string country, uint8 riskLevel, uint256 timestamp)',
   'event StatusUpdated(uint256 indexed reportId, uint8 oldStatus, uint8 newStatus, address indexed updatedBy, uint256 timestamp)',
   'event RiskLevelUpdated(uint256 indexed reportId, uint8 newRiskLevel, address indexed updatedBy)',
   'event PriorityUpdated(uint256 indexed reportId, uint8 newPriority, address indexed updatedBy)'

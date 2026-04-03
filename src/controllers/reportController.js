@@ -2,7 +2,7 @@ import { body, param, validationResult } from 'express-validator';
 import * as reportService from '../services/reportService.js';
 import * as ipfsService from '../services/ipfsService.js';
 import { successResponse, errorResponse } from '../utils/apiResponse.js';
-import { CATEGORY, MAX_DESCRIPTION_LENGTH } from '../utils/constants.js';
+import { CATEGORY, MAX_MATTER_LENGTH, MAX_NAME_LENGTH, MAX_CONTACT_LENGTH, MAX_PLATFORM_LENGTH, MAX_COUNTRY_LENGTH } from '../utils/constants.js';
 
 /**
  * POST /api/reports
@@ -14,13 +14,32 @@ export const submitReport = async (req, res, next) => {
       return errorResponse(res, 'VALIDATION_ERROR', errors.array()[0].msg, 400);
     }
     
-    const { reportedUrl, category, description } = req.body;
+    const {
+      category,
+      victimName,
+      victimContact,
+      incidentDate,
+      incidentTime,
+      platform,
+      suspectName,
+      suspectContact,
+      country,
+      matter
+    } = req.body;
+    
     const evidenceBuffer = req.file ? req.file.buffer : null;
     
     const result = await reportService.submitReport({
-      reportedUrl,
       category,
-      description,
+      victimName: victimName || null,
+      victimContact: victimContact || null,
+      incidentDate,
+      incidentTime,
+      platform,
+      suspectName,
+      suspectContact,
+      country,
+      matter,
       evidenceBuffer
     });
     
@@ -84,15 +103,41 @@ export const uploadEvidence = async (req, res, next) => {
 };
 
 export const validateSubmitReport = [
-  body('reportedUrl')
-    .trim()
-    .notEmpty().withMessage('Reported URL is required')
-    .isURL().withMessage('Invalid URL format'),
   body('category')
     .notEmpty().withMessage('Category is required')
     .isIn(CATEGORY).withMessage(`Category must be one of: ${CATEGORY.join(', ')}`),
-  body('description')
+  body('victimName')
     .optional()
     .trim()
-    .isLength({ max: MAX_DESCRIPTION_LENGTH }).withMessage(`Description must not exceed ${MAX_DESCRIPTION_LENGTH} characters`)
+    .isLength({ max: MAX_NAME_LENGTH }).withMessage(`Victim name must not exceed ${MAX_NAME_LENGTH} characters`),
+  body('victimContact')
+    .optional()
+    .trim()
+    .isLength({ max: MAX_CONTACT_LENGTH }).withMessage(`Victim contact must not exceed ${MAX_CONTACT_LENGTH} characters`),
+  body('incidentDate')
+    .notEmpty().withMessage('Incident date is required')
+    .isDate().withMessage('Invalid date format (use YYYY-MM-DD)'),
+  body('incidentTime')
+    .notEmpty().withMessage('Incident time is required')
+    .matches(/^([0-1]?[0-9]|2[0-3]):[0-5][0-9](:[0-5][0-9])?$/).withMessage('Invalid time format (use HH:MM or HH:MM:SS)'),
+  body('platform')
+    .notEmpty().withMessage('Platform is required')
+    .trim()
+    .isLength({ max: MAX_PLATFORM_LENGTH }).withMessage(`Platform must not exceed ${MAX_PLATFORM_LENGTH} characters`),
+  body('suspectName')
+    .notEmpty().withMessage('Suspect name is required')
+    .trim()
+    .isLength({ max: MAX_NAME_LENGTH }).withMessage(`Suspect name must not exceed ${MAX_NAME_LENGTH} characters`),
+  body('suspectContact')
+    .notEmpty().withMessage('Suspect contact is required')
+    .trim()
+    .isLength({ max: MAX_CONTACT_LENGTH }).withMessage(`Suspect contact must not exceed ${MAX_CONTACT_LENGTH} characters`),
+  body('country')
+    .notEmpty().withMessage('Country is required')
+    .trim()
+    .isLength({ max: MAX_COUNTRY_LENGTH }).withMessage(`Country must not exceed ${MAX_COUNTRY_LENGTH} characters`),
+  body('matter')
+    .notEmpty().withMessage('Matter is required')
+    .trim()
+    .isLength({ max: MAX_MATTER_LENGTH }).withMessage(`Matter must not exceed ${MAX_MATTER_LENGTH} characters`)
 ];

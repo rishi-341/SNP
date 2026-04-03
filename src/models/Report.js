@@ -17,17 +17,52 @@ const Report = sequelize.define('Report', {
     type: DataTypes.BIGINT,
     allowNull: false
   },
-  reportedUrl: {
-    type: DataTypes.TEXT,
-    allowNull: false
-  },
   category: {
     type: DataTypes.ENUM(...CATEGORY),
     allowNull: false
   },
+  victimName: {
+    type: DataTypes.STRING,
+    allowNull: true,
+    defaultValue: null
+  },
+  victimContact: {
+    type: DataTypes.STRING,
+    allowNull: true,
+    defaultValue: null
+  },
+  incidentDate: {
+    type: DataTypes.DATEONLY,
+    allowNull: false
+  },
+  incidentTime: {
+    type: DataTypes.TIME,
+    allowNull: false
+  },
+  platform: {
+    type: DataTypes.STRING,
+    allowNull: false
+  },
+  suspectName: {
+    type: DataTypes.STRING,
+    allowNull: false
+  },
+  suspectContact: {
+    type: DataTypes.STRING,
+    allowNull: false
+  },
+  country: {
+    type: DataTypes.STRING,
+    allowNull: false
+  },
+  matter: {
+    type: DataTypes.TEXT,
+    allowNull: false
+  },
   evidenceCID: {
     type: DataTypes.STRING,
-    allowNull: true
+    allowNull: true,
+    defaultValue: null
   },
   status: {
     type: DataTypes.ENUM(...STATUS_LABELS),
@@ -59,6 +94,9 @@ const Report = sequelize.define('Report', {
     { fields: ['riskLevel'] },
     { fields: ['priority'] },
     { fields: ['category'] },
+    { fields: ['country'] },
+    { fields: ['platform'] },
+    { fields: ['incidentDate'] },
     { fields: ['createdAt'] }
   ]
 });

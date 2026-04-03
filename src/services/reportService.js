@@ -9,7 +9,20 @@ import { RISK, PRIORITY, STATUS_LABELS } from '../utils/constants.js';
  * @returns {Promise<Object>}
  */
 export const submitReport = async (reportData) => {
-  const { reportedUrl, category, description, evidenceBuffer, network = 'SEPOLIA' } = reportData;
+  const {
+    category,
+    victimName,
+    victimContact,
+    incidentDate,
+    incidentTime,
+    platform,
+    suspectName,
+    suspectContact,
+    country,
+    matter,
+    evidenceBuffer,
+    network = 'SEPOLIA'
+  } = reportData;
   
   let evidenceCID = null;
   
@@ -22,19 +35,37 @@ export const submitReport = async (reportData) => {
   const priority = PRIORITY.P4;
   
   const { txHash, contractReportId } = await blockchainService.submitReport(
-    reportedUrl,
-    category,
-    evidenceCID,
-    riskLevel,
-    priority,
+    {
+      category,
+      victimName: victimName || null,
+      victimContact: victimContact || null,
+      incidentDate,
+      incidentTime,
+      platform,
+      suspectName,
+      suspectContact,
+      country,
+      matter,
+      evidenceCID,
+      riskLevel,
+      priority
+    },
     network
   );
   
   const report = await Report.create({
     txHash,
     contractReportId,
-    reportedUrl,
     category,
+    victimName: victimName || null,
+    victimContact: victimContact || null,
+    incidentDate,
+    incidentTime,
+    platform,
+    suspectName,
+    suspectContact,
+    country,
+    matter,
     evidenceCID,
     status: 'PENDING',
     riskLevel: 'LOW',

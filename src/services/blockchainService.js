@@ -12,18 +12,44 @@ export class GuardianBlockchainError extends Error {
 
 /**
  * Submit report to blockchain
- * @param {string} url - Reported URL
- * @param {string} category - Report category
- * @param {string} evidenceCID - IPFS CID of evidence
- * @param {number} riskLevel - Risk level (0-3)
- * @param {number} priority - Priority (0-3)
+ * @param {Object} reportData - Complete report data
  * @param {string} network - Blockchain network
  * @returns {Promise<{txHash: string, contractReportId: string}>}
  */
-export const submitReport = async (url, category, evidenceCID, riskLevel, priority, network = 'SEPOLIA') => {
+export const submitReport = async (reportData, network = 'SEPOLIA') => {
   try {
+    const {
+      category,
+      victimName,
+      victimContact,
+      incidentDate,
+      incidentTime,
+      platform,
+      suspectName,
+      suspectContact,
+      country,
+      matter,
+      evidenceCID,
+      riskLevel,
+      priority
+    } = reportData;
+    
     const contract = getContract(network);
-    const tx = await contract.submitReport(url, category, evidenceCID || '', riskLevel, priority);
+    const tx = await contract.submitReport(
+      category,
+      victimName || 'None',
+      victimContact || 'None',
+      incidentDate,
+      incidentTime,
+      platform,
+      suspectName,
+      suspectContact,
+      country,
+      matter,
+      evidenceCID || 'None',
+      riskLevel,
+      priority
+    );
     const receipt = await tx.wait();
     
     const event = receipt.logs
@@ -120,9 +146,17 @@ export const getReportFromChain = async (contractReportId, network = 'SEPOLIA') 
     
     return {
       id: report.id.toString(),
-      url: report.url,
       category: report.category,
-      evidenceCID: report.evidenceCID,
+      victimName: report.victimName === 'None' ? null : report.victimName,
+      victimContact: report.victimContact === 'None' ? null : report.victimContact,
+      incidentDate: report.incidentDate,
+      incidentTime: report.incidentTime,
+      platform: report.platform,
+      suspectName: report.suspectName,
+      suspectContact: report.suspectContact,
+      country: report.country,
+      matter: report.matter,
+      evidenceCID: report.evidenceCID === 'None' ? null : report.evidenceCID,
       status: Number(report.status),
       riskLevel: Number(report.riskLevel),
       priority: Number(report.priority),

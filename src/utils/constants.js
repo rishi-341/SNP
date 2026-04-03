@@ -50,3 +50,8 @@ export const VALID_STATUS_TRANSITIONS = {
 
 export const MAX_FILE_SIZE = 50 * 1024 * 1024; // 50MB
 export const MAX_DESCRIPTION_LENGTH = 1000;
+export const MAX_MATTER_LENGTH = 5000;
+export const MAX_NAME_LENGTH = 255;
+export const MAX_CONTACT_LENGTH = 255;
+export const MAX_PLATFORM_LENGTH = 255;
+export const MAX_COUNTRY_LENGTH = 100;
